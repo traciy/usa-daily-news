@@ -537,8 +537,27 @@ async function handleStaticSeoPage(request: Request, env: Env, path: string): Pr
       page.faq.map((entry) => "<h3>" + htmlEscape(entry.question) + "</h3><p>" + htmlEscape(entry.answer) + "</p>").join("") +
       "</section>"
     : "";
+  const paragraphHtml = page.paragraphs.map((paragraph) => {
+    let safeParagraph = htmlEscape(paragraph);
+    if (path === "/privacy-policy") {
+      safeParagraph = safeParagraph
+        .replace(
+          "https://adssettings.google.com/",
+          '<a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>'
+        )
+        .replace(
+          "https://www.aboutads.info/choices/",
+          '<a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">AboutAds.info</a>'
+        )
+        .replace(
+          "https://policies.google.com/technologies/partner-sites",
+          '<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google partner-site data use information</a>'
+        );
+    }
+    return "<p>" + safeParagraph + "</p>";
+  }).join("");
   const body = '<main id="seo-static-content"><article><h1>' + htmlEscape(page.heading) + '</h1>' +
-    page.paragraphs.map((paragraph) => "<p>" + htmlEscape(paragraph) + "</p>").join("") +
+    paragraphHtml +
     storySection +
     faqHtml +
     '<nav aria-label="News sections"><a href="/">Latest news</a> · <a href="/politics">Politics</a> · <a href="/tech">Technology</a> · <a href="/economy">Economy</a> · <a href="/culture">Culture</a> · <a href="/football">Sports</a> · <a href="/weather">Weather</a></nav><p><a href="/about">About</a> · <a href="/editorial-policy">Editorial policy</a> · <a href="/corrections">Corrections</a> · <a href="/privacy-policy">Privacy</a> · <a href="/contact">Contact</a></p></article></main>';
