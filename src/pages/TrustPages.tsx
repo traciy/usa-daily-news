@@ -80,26 +80,43 @@ export function CorrectionsPolicyPage() {
 export function PrivacyPolicyPage() {
   return (
     <PageShell eyebrow="Your information" title="Privacy Policy"
-      description="How USA Daily News handles information when you visit the website, use analytics or contact us."
+      description="How USA Daily News handles analytics, advertising, article readership, reader polls, weather location data and messages."
       url="https://usadailynews.space/privacy-policy">
-      <p>This policy explains, in general terms, how information may be handled when you visit usadailynews.space or contact USA Daily News. It was last updated on November 2, 2026.</p>
-      <section><h2 className="text-xl font-semibold text-gray-900">Information collected through the website</h2>
-        <p>Our website uses Google Analytics (measurement ID G-66N8NWPZTJ) to understand visits and page usage. Analytics technologies may collect information such as pages viewed, approximate location derived from network information, device and browser details, and interaction data. Google processes analytics information under its own terms and privacy policies.</p>
-        <p>Our website is delivered using Cloudflare and stores article content using Supabase. These service providers may process technical information needed to deliver, secure and operate the website, such as request and diagnostic data.</p>
+      <p>This policy explains how information may be collected, used and shared when you visit usadailynews.space or contact USA Daily News. Last updated: November 28, 2026.</p>
+
+      <section><h2 className="text-xl font-semibold text-gray-900">Information collected and how it is used</h2>
+        <p><strong>Website analytics.</strong> We use Google Analytics with measurement ID G-TFRVMNHY20 to understand visits, page views and website use. Analytics may process page addresses, referrers, approximate location derived from network information, device and browser details, interaction events, cookies and online identifiers. Google processes information under its own terms and policies.</p>
+        <p><strong>Article readership measurement.</strong> When an article is opened, the browser may create and store a random identifier in local storage and send it with the article identifier to our Supabase database. We use this pseudonymous identifier to count article reads and support the Trending Now feature. It is not designed to identify a reader by name or email address. Automated visitors are excluded where our browser checks identify them as such.</p>
+        <p><strong>Reader polls.</strong> If you use a reader poll, a random browser identifier and your selected poll option may be stored in local storage and submitted to Supabase. We use this information to record poll responses and help prevent repeat votes. Poll responses are not intended to identify you by name.</p>
+        <p><strong>Weather features.</strong> The weather page can use your device location if you grant the browser permission, or a city you search for or select. Coordinates and the selected location may be saved in your browser's local storage so the page can remember the location for later forecasts. Weather requests are sent to Open-Meteo, which processes the location information needed to return forecasts and air-quality information.</p>
+        <p><strong>Messages.</strong> If you email us, we receive the information you choose to send, such as your email address, message, attachments and links. We use it to respond to enquiries, review news tips and assess correction requests.</p>
       </section>
-      <section><h2 className="text-xl font-semibold text-gray-900">Messages you send us</h2>
-        <p>If you email us, we receive the information you choose to include, such as your email address, message and any files or links you provide. We use it to respond, review news tips or assess correction requests. Please do not send sensitive personal information unless it is necessary for your enquiry.</p>
+
+      <section><h2 className="text-xl font-semibold text-gray-900">Cookies, local storage and similar technologies</h2>
+        <p>USA Daily News and service providers may use cookies, browser local storage, web beacons, pixels or similar technologies. These technologies support analytics, advertising, article readership measurement, poll preferences and saved weather locations. You can manage or clear cookies and local storage through your browser settings. Blocking or clearing them may affect saved preferences, poll participation, analytics or some website features.</p>
       </section>
-      <section><h2 className="text-xl font-semibold text-gray-900">Cookies and analytics controls</h2>
-        <p>Analytics services may use cookies or similar technologies. You can manage cookies through your browser settings and review Google's available privacy and advertising controls. Blocking cookies or scripts may affect some website functions or measurement.</p>
+
+      <section><h2 className="text-xl font-semibold text-gray-900">Advertising and Google AdSense</h2>
+        <p>This website may display advertisements through Google AdSense. When advertisements are served, Google and other third-party vendors may use cookies, web beacons, IP addresses, device identifiers or similar technologies to deliver and measure ads, limit repeated ads, detect invalid activity and, where permitted by your settings and applicable consent requirements, personalize advertising.</p>
+        <p>Third-party vendors, including Google, may use cookies to serve ads based on a user's previous visits to this website or other websites. Google's use of advertising cookies enables Google and its partners to serve ads based on visits to this site and/or other sites on the internet. Other advertising technology providers or ad networks may also process information when they are enabled to serve ads on this website.</p>
+        <p>You can turn off Google's use of personalized advertising by visiting <a className="font-semibold text-red-700 underline" href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>. You can also find information about opting out of some third-party vendors' personalized advertising at <a className="font-semibold text-red-700 underline" href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">AboutAds.info</a>. These choices affect personalized advertising; they do not necessarily stop all advertisements from appearing.</p>
+        <p>For information about how Google uses information from sites and apps that use its services, see <a className="font-semibold text-red-700 underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data when you use our partners' sites or apps</a>. The advertising vendors and consent choices available may depend on the advertising services and settings enabled for this website.</p>
       </section>
-      <section><h2 className="text-xl font-semibold text-gray-900">External links</h2>
-        <p>Articles may link to other websites and publishers. Those sites operate under their own privacy policies and practices. We are not responsible for the privacy practices of external websites.</p>
+
+      <section><h2 className="text-xl font-semibold text-gray-900">Service providers and external websites</h2>
+        <p>Cloudflare helps deliver and protect the website and may process technical request information, including IP addresses, browser details and security or diagnostic data. Supabase provides database services used to store article content and the readership and poll records described above. Google provides analytics and may provide advertising services. Open-Meteo provides weather and air-quality data. These providers process information under their own terms and privacy policies.</p>
+        <p>Articles and site features may link to external websites, social networks, podcast platforms or other services. Those sites operate under their own privacy policies and practices; review their policies before providing information to them.</p>
       </section>
+
+      <section><h2 className="text-xl font-semibold text-gray-900">Your choices and privacy requests</h2>
+        <p>You can control browser cookies and local storage through your browser, deny or withdraw browser permission for device location, and choose not to submit a reader poll or email us. You can manage Google's personalized advertising through the settings linked above. To ask a question about information handled by USA Daily News or submit a privacy request, email <a className="font-semibold text-red-700 underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We may need enough information to locate and assess a request.</p>
+        <p>Privacy and consent requirements can vary depending on where you access the website. Where a consent choice is presented for advertising or other technologies, use the controls shown to make or update your choice.</p>
+      </section>
+
       <section><h2 className="text-xl font-semibold text-gray-900">Changes and contact</h2>
-        <p>We may update this policy as the website and its services change. For privacy questions, contact <a className="font-semibold text-red-700 underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+        <p>We may update this policy when our website, service providers or data practices change. For privacy questions, contact <a className="font-semibold text-red-700 underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
       </section>
-      <p>This page is a general description of the website's current tools, not legal advice. It should be reviewed if the site's data practices or services change.</p>
+      <p>This policy describes the website's current features and intended practices. It is not legal advice and should be reviewed as the site and applicable requirements change.</p>
     </PageShell>
   );
 }

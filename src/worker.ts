@@ -269,12 +269,19 @@ const STATIC_SEO_PAGES: Record<string, StaticSeoPage> = {
   },
   "/privacy-policy": {
     title: "Privacy Policy | USA Daily News",
-    description: "How USA Daily News handles information when you visit the website, use analytics or contact us.",
+    description: "How USA Daily News handles analytics, advertising, article readership, reader polls, weather location data and messages.",
     heading: "Privacy Policy",
     paragraphs: [
-      "USA Daily News uses Google Analytics to understand visits and page usage. Analytics technologies may collect pages viewed, device and browser details, interaction data and approximate location derived from network information.",
-      "The website is delivered using Cloudflare and stores article content using Supabase. These service providers may process technical information needed to deliver, secure and operate the website.",
-      "If you email us, we receive the information you choose to include and use it to respond, review news tips or assess correction requests. External websites linked from our articles have their own privacy practices."
+      "Last updated: November 28, 2026. This policy explains how information may be collected, used and shared when you visit usadailynews.space or contact USA Daily News.",
+      "We use Google Analytics measurement ID G-TFRVMNHY20 to understand visits and page usage. Analytics may process page addresses, referrers, approximate location derived from network information, device and browser details, interaction events, cookies and online identifiers.",
+      "For article readership measurement, the browser may store a random identifier in local storage and send it with an article identifier to our Supabase database. We use this pseudonymous identifier to count article reads and support Trending Now. Reader polls may store a random browser identifier and selected poll option in local storage and Supabase to record responses and help prevent repeat votes.",
+      "The weather page can use device location if you grant browser permission, or a city you search for or select. Coordinates and the selected location may be saved in local storage for later forecasts. Weather requests are sent to Open-Meteo to return forecasts and air-quality information.",
+      "This website may display advertisements through Google AdSense. When ads are served, Google and other third-party vendors may use cookies, web beacons, IP addresses, device identifiers or similar technologies to deliver and measure ads, limit repeated ads, detect invalid activity and, where permitted, personalize advertising. Third-party vendors, including Google, may use cookies to serve ads based on a user's previous visits to this website or other websites.",
+      "You can turn off Google's personalized advertising at https://adssettings.google.com/. You can find information about opting out of some third-party vendors' personalized advertising at https://www.aboutads.info/choices/. These choices do not necessarily stop all ads. See also https://policies.google.com/technologies/partner-sites for how Google uses data on partner sites and apps.",
+      "Cloudflare helps deliver and protect the website and may process technical request, security and diagnostic information. Supabase provides database services for articles, readership records and poll responses. Google provides analytics and may provide advertising services. Open-Meteo provides weather and air-quality data. These providers process information under their own terms and policies.",
+      "Cookies, local storage, web beacons, pixels and similar technologies may support analytics, advertising, readership measurement, poll preferences and saved weather locations. You can manage or clear browser storage, deny or withdraw browser location permission, and choose not to use polls. Blocking technologies may affect some site features.",
+      "If you email us, we receive the information you choose to send and use it to respond to enquiries, review news tips or assess correction requests. External websites linked from the site have their own privacy policies. For privacy questions or requests, email contact@usadailynews.space.",
+      "Privacy and consent requirements can vary by location. Where a consent choice is presented for advertising or other technologies, use the controls shown to make or update your choice. This policy describes the website's current features and intended practices and is not legal advice."
     ]
   },
   "/contact": {

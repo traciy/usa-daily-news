@@ -8,7 +8,7 @@ declare global {
   }
 }
 
-export const GA_MEASUREMENT_ID = 'G-66N8NWPZTJ';
+export const GA_MEASUREMENT_ID = 'G-TFRVMNHY20';
 
 /** Send a page_view event for the given path. Safe to call when gtag isn't loaded yet. */
 export function trackPageView(path: string): void {
