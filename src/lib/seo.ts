@@ -17,7 +17,7 @@ export interface SeoOptions {
 
 /** Hard limit on meta description length for snippet display. */
 const MAX_DESC = 155;
-const MAX_TITLE = 60;
+const MAX_TITLE = 155; // Preserve the complete headline and brand; search engines choose their own display truncation.
 
 export function createSeoDescription(content?: string | null, fallbackTitle?: string): string {
   const clean = (content || "")
@@ -27,19 +27,21 @@ export function createSeoDescription(content?: string | null, fallbackTitle?: st
     .replace(/[#*_>\`]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
-  const sentence = clean.match(/^.{35,}?([.!?](?=\s|$)|$)/)?.[0]?.trim() || clean;
-  const source = sentence.length >= 45 ? sentence : clean;
-  if (source.length <= MAX_DESC) return source || fallbackTitle || SITE_CONFIG.description;
-  const shortened = source.slice(0, MAX_DESC - 3).replace(/\s+\S*$/, "").trim();
-  return shortened ? shortened + "…" : source.slice(0, MAX_DESC - 3).trimEnd() + "…";
+  const sentences = clean.match(/[^.!?]+[.!?]+[”’"')\]]*(?=\s|$)|[^.!?]+$/g) || [];
+  const complete = sentences.map((item) => item.trim()).filter((item) => /[.!?][”’"')\]]?$/.test(item));
+  for (let start = 0; start < complete.length; start += 1) {
+    let candidate = "";
+    for (let end = start; end < Math.min(complete.length, start + 3); end += 1) {
+      candidate = candidate ? candidate + " " + complete[end] : complete[end];
+      if (candidate.length >= 140 && candidate.length <= MAX_DESC) return candidate;
+      if (candidate.length > MAX_DESC) break;
+    }
+  }
+  // Never cut a sentence or add filler just to hit a character target.
+  return complete.find((item) => item.length <= MAX_DESC) || fallbackTitle || "";
 }
 export function createSeoTitle(headline: string): string {
-  const suffix = " | USA Daily News";
-  const maxHeadline = MAX_TITLE - suffix.length;
-  const cleanHeadline = headline.length > maxHeadline
-    ? headline.slice(0, maxHeadline - 1).trimEnd() + "…"
-    : headline;
-  return cleanHeadline + suffix;
+  return String(headline || "").trim() + " | USA Daily News";
 }
 
 function clamp(value: string, max: number): string {
@@ -94,7 +96,7 @@ function injectJsonLd(data: Record<string, unknown> | Record<string, unknown>[])
  * Used on every page for per-route SEO.
  */
 export function useSeo(opts: SeoOptions) {
-  const title = clamp(opts.title, MAX_TITLE);
+  const title = opts.title;
   const description = opts.description ? clamp(opts.description, MAX_DESC) : SITE_CONFIG.description;
   const url = opts.url || window.location.href.split('#')[0];
   const omitImage = opts.image === null;
