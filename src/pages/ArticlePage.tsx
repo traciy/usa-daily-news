@@ -139,7 +139,7 @@ export function ArticlePage({ id, onBack }: ArticlePageProps) {
   const safeSourceUrl = article ? safeHttpUrl(article.source_url, true) : null;
   const articleImage = article ? safeHttpUrl(article.image_url) : null;
   const savedDescription = article?.seo_description?.trim() || '';
-  const savedDescriptionComplete = /[.!?…][”’"')\]]?$/.test(savedDescription);
+  const savedDescriptionComplete = savedDescription.length >= 140 && savedDescription.length <= 155 && /[.!?][”’"')\\]]?$/.test(savedDescription) && !/(?:…|\\.\\.\\.)$/.test(savedDescription);
   const seoDescription = article
     ? createSeoDescription(savedDescriptionComplete ? savedDescription : article.content, article.title)
     : undefined;
