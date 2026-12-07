@@ -17,7 +17,6 @@ export interface SeoOptions {
 
 /** Hard limit on meta description length for snippet display. */
 const MAX_DESC = 155;
-const MAX_TITLE = 155; // Preserve the complete headline and brand; search engines choose their own display truncation.
 
 export function createSeoDescription(content?: string | null, fallbackTitle?: string): string {
   const clean = (content || "")
