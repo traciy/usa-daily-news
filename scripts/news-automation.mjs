@@ -424,9 +424,17 @@ function completeArticleSentences(value) {
 
 function isValidSeoDescription(value) {
   const text = plainDescriptionText(value);
+  const normalized = text.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  const words = normalized.split(" ").filter(Boolean);
+  const repeatedFourWordPhrase = new Set(
+    words.slice(0, -3).map((_, index) => words.slice(index, index + 4).join(" "))
+  ).size < Math.max(1, words.length - 5);
+  const genericOrPadded = /\b(?:current ad|advertisement|sponsored content|subscribe now|sign up now|download our app|click here to continue|in today's (?:fast paced|rapidly changing|ever changing) world|only time will tell|it remains to be seen|as the situation continues to unfold|the implications are far reaching|at the end of the day|this serves as a reminder)\b/i.test(text);
   return text.length >= 140 && text.length <= 155 &&
     hasCompleteSeoEnding(text) &&
-    !/\b(?:current ad|advertisement|sponsored content|subscribe now|sign up now|download our app|click here to continue)\b/i.test(text);
+    !/(?:…|\.\.\.)$/.test(text) &&
+    !genericOrPadded &&
+    !repeatedFourWordPhrase;
 }
 
 function descriptionMatchesArticle(description, title, content) {
@@ -449,7 +457,7 @@ function descriptionMatchesArticle(description, title, content) {
     plainDescriptionText(title + " " + content).toLowerCase().match(/[a-z0-9]{4,}/g) || []
   );
   const matched = descriptionTerms.filter((term) => sourceTerms.has(term)).length;
-  const minimumMatches = Math.min(descriptionTerms.length, Math.max(3, Math.ceil(descriptionTerms.length * 0.35)));
+  const minimumMatches = Math.min(descriptionTerms.length, Math.max(3, Math.ceil(descriptionTerms.length * 0.5)));
   return matched >= minimumMatches;
 }
 
