@@ -141,7 +141,7 @@ export function ArticlePage({ id, onBack }: ArticlePageProps) {
   const savedDescription = article?.seo_description?.trim() || '';
   const savedDescriptionComplete = /[.!?…][”’"')\]]?$/.test(savedDescription);
   const seoDescription = article
-    ? createSeoDescription(savedDescription.length >= 60 && savedDescriptionComplete ? savedDescription : article.content, article.title)
+    ? createSeoDescription(savedDescriptionComplete ? savedDescription : article.content, article.title)
     : undefined;
 
   const articleSchema = article
