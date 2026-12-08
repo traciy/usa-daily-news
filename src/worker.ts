@@ -2035,6 +2035,7 @@ export default {
     const publicStaticFiles = new Set([
       "/.well-known/security.txt",
       "/67ea1ee29eb144169b730af2f82ab722.txt",
+      "/66d7d2d2b2fa65bddaa00be7278f5bce.txt",
       "/ads.txt",
       "/favicon.svg",
       "/google4b63ff67bf64bd7a.html",
