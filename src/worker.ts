@@ -2024,9 +2024,9 @@ export default {
     ]);
     const isBuildAsset = url.pathname.startsWith("/assets/");
     const isClientSideRoute = clientSideRoutes.has(url.pathname);
-    const isPublicStaticFile = publicStaticFiles.has(url.pathname);
+    const isWhitelistedPublicFile = publicStaticFiles.has(url.pathname);
 
-    if (!isBuildAsset && !isClientSideRoute && !isPublicStaticFile) {
+    if (!isBuildAsset && !isClientSideRoute && !isWhitelistedPublicFile) {
       return new Response(request.method === "HEAD" ? null : "Page not found.", {
         status: 404,
         headers: {
