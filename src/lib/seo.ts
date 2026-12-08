@@ -47,7 +47,7 @@ export function createSeoDescription(content?: string | null, fallbackTitle?: st
 export function createSeoTitle(headline: string): string {
   const cleanHeadline = String(headline || "").replace(/\s+/g, " ").trim();
   const suffix = " | USA Daily News";
-  const availableHeadlineLength = 65 - suffix.length;
+  const availableHeadlineLength = 60 - suffix.length;
   if (!cleanHeadline) return "USA Daily News";
   if (cleanHeadline.length <= availableHeadlineLength) return cleanHeadline + suffix;
 
