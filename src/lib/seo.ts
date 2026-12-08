@@ -36,15 +36,36 @@ export function createSeoDescription(content?: string | null, fallbackTitle?: st
       if (candidate.length > MAX_DESC) break;
     }
   }
-  // Never cut a sentence or add filler just to hit a character target.
-  return complete.find((item) => item.length <= MAX_DESC) || fallbackTitle || "";
+  // Prefer a complete sentence, but keep even legacy fallback summaries
+  // within the same metadata limit used by the server-rendered article page.
+  const shortSentence = complete.find((item) => item.length <= MAX_DESC);
+  if (shortSentence) return shortSentence;
+  const longSentence = complete.find((item) => item.length > MAX_DESC);
+  if (longSentence) return clamp(longSentence, MAX_DESC);
+  return fallbackTitle ? clamp(fallbackTitle, MAX_DESC) : "";
 }
 export function createSeoTitle(headline: string): string {
-  return String(headline || "").trim() + " | USA Daily News";
+  const cleanHeadline = String(headline || "").replace(/\s+/g, " ").trim();
+  const suffix = " | USA Daily News";
+  const availableHeadlineLength = 65 - suffix.length;
+  if (!cleanHeadline) return "USA Daily News";
+  if (cleanHeadline.length <= availableHeadlineLength) return cleanHeadline + suffix;
+
+  let shortened = cleanHeadline.slice(0, availableHeadlineLength - 1).trimEnd();
+  const wordBoundary = shortened.lastIndexOf(" ");
+  if (wordBoundary >= Math.floor(availableHeadlineLength * 0.6)) {
+    shortened = shortened.slice(0, wordBoundary).trimEnd();
+  }
+  return shortened + "…" + suffix;
 }
 
 function clamp(value: string, max: number): string {
-  return value.length > max ? `${value.slice(0, max - 1).trimEnd()}…` : value;
+  const normalized = value.replace(/\s+/g, " ").trim();
+  if (normalized.length <= max) return normalized;
+  const prefix = normalized.slice(0, max - 1);
+  const wordBoundary = prefix.lastIndexOf(" ");
+  const end = wordBoundary >= Math.floor(max * 0.6) ? wordBoundary : prefix.length;
+  return prefix.slice(0, end).trimEnd() + "…";
 }
 
 function setMeta(attr: 'name' | 'property', key: string, content: string) {
