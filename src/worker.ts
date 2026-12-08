@@ -111,7 +111,7 @@ function articleSeoDescription(article: SeoArticle): string {
 function articleSeoTitle(title: string): string {
   const headline = title.replace(/\s+/g, " ").trim();
   const suffix = " | USA Daily News";
-  const availableHeadlineLength = 65 - suffix.length;
+  const availableHeadlineLength = 60 - suffix.length;
   if (!headline) return "USA Daily News";
   if (headline.length <= availableHeadlineLength) return headline + suffix;
 
