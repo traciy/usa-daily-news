@@ -1998,8 +1998,62 @@ export default {
     if (articleMatch && request.method === "GET") {
       return handleArticlePage(request, env, articleMatch[1]);
     }
+    // Only send recognised application routes to the SPA fallback. Cloudflare's
+    // single-page-app asset mode otherwise serves the homepage for arbitrary paths
+    // (including legacy .php probes), creating crawlable soft-404 duplicate pages.
+    const clientSideRoutes = new Set([
+      "/politics",
+      "/tech",
+      "/economy",
+      "/culture",
+      "/weather",
+      "/football",
+      "/contact",
+    ]);
+    const publicStaticFiles = new Set([
+      "/.well-known/security.txt",
+      "/67ea1ee29eb144169b730af2f82ab722.txt",
+      "/ads.txt",
+      "/favicon.svg",
+      "/google4b63ff67bf64bd7a.html",
+      "/logo.svg",
+      "/og-default.svg",
+      "/robots.txt",
+      "/substack-fallback.webp",
+      "/yandex_1feec8e8d326a46f.html",
+    ]);
+    const isBuildAsset = url.pathname.startsWith("/assets/");
+    const isClientSideRoute = clientSideRoutes.has(url.pathname);
+    const isPublicStaticFile = publicStaticFiles.has(url.pathname);
+
+    if (!isBuildAsset && !isClientSideRoute && !isPublicStaticFile) {
+      return new Response(request.method === "HEAD" ? null : "Page not found.", {
+        status: 404,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "no-store",
+          "X-Robots-Tag": "noindex",
+          "X-Content-Type-Options": "nosniff",
+        },
+      });
+    }
+
     const assetResponse = await env.ASSETS.fetch(request);
     if (request.method !== "GET" && request.method !== "HEAD") return assetResponse;
+
+    // A missing hashed build asset can also fall through to index.html in SPA mode.
+    // Never return that HTML shell as a successful JavaScript, CSS, or image asset.
+    if (isBuildAsset && (assetResponse.headers.get("content-type") || "").includes("text/html")) {
+      return new Response(request.method === "HEAD" ? null : "Asset not found.", {
+        status: 404,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "no-store",
+          "X-Robots-Tag": "noindex",
+          "X-Content-Type-Options": "nosniff",
+        },
+      });
+    }
 
     // Vite asset filenames include content hashes, so they can be cached for a year.
     // Other public static files get a shorter browser TTL and a longer edge TTL.
