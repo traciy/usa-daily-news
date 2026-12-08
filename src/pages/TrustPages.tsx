@@ -3,10 +3,10 @@ import type { ReactNode } from 'react';
 
 const CONTACT_EMAIL = 'contact@usadailynews.space';
 
-function PageShell({ eyebrow, title, description, url, children }: {
-  eyebrow: string; title: string; description: string; url: string; children: ReactNode;
+function PageShell({ eyebrow, title, description, url, children, seoTitle }: {
+  eyebrow: string; title: string; description: string; url: string; children: ReactNode; seoTitle?: string;
 }) {
-  useSeo({ title, description, url });
+  useSeo({ title: seoTitle || title, description, url });
   return (
     <article className="mx-auto w-full max-w-3xl px-4 py-12">
       <p className="text-sm font-semibold uppercase tracking-widest text-red-700">{eyebrow}</p>
@@ -19,15 +19,19 @@ function PageShell({ eyebrow, title, description, url, children }: {
 export function AboutPage() {
   return (
     <PageShell eyebrow="Who we are" title="About USA Daily News"
-      description="Learn about USA Daily News, our coverage, how we use sources and automated tools, and how to contact us."
+      seoTitle="About USA Daily News | Coverage & Editorial Standards"
+      description="Learn about USA Daily News, our US and world coverage, how we use sources and AI-assisted tools, and how readers can contact us or request corrections."
       url="https://usadailynews.space/about">
       <p>USA Daily News is a digital publication covering news and developing stories across the United States and around the world, including politics, business, technology, culture, weather and sports.</p>
+      <p>Our coverage includes US politics and government, business and the economy, technology and science, culture, weather and sports. We also cover international developments when available reporting shows a meaningful connection to the United States or US readers.</p>
       <section><h2 className="text-xl font-semibold text-gray-900">How we publish</h2>
         <p>USA Daily News publishes original articles written specifically for our readers. We develop each article in our own language and structure using available source material, which may include official statements, public records, primary documents and reporting by other publishers. Digital tools, including AI-assisted tools, may support research and drafting.</p>
         <p>Our articles are original in their wording, organization and presentation. Some stories rely on information first reported by other publishers or institutions; when that happens, we aim to credit and link to the source so readers can consult the original reporting. Original writing does not mean we personally witnessed every event or independently originated every fact.</p>
+        <p>When a story is based mainly on one publisher's report, our editorial approach is to identify that publisher and link to its reporting. A headline, social media post or search trend alone is not enough evidence to establish a news event.</p>
       </section>
-      <section><h2 className="text-xl font-semibold text-gray-900">Our aim</h2>
-        <p>We aim to make current events easier to follow through clear, original articles and transparent source attribution. We seek to represent source material fairly and correct material inaccuracies when reliable evidence shows that a published detail is wrong.</p>
+      <section><h2 className="text-xl font-semibold text-gray-900">Accuracy, updates and corrections</h2>
+        <p>We aim to explain what is supported by available sources and distinguish confirmed details from information that remains unclear. Coverage of developing events may change when new statements, documents or reliable reporting become available.</p>
+        <p>Readers can flag possible errors, missing context or broken source links. We review correction messages against the information available and may correct or clarify an article when a material error is confirmed. Read our <a className="font-semibold text-red-700 underline" href="/editorial-policy">Editorial Policy</a> and <a className="font-semibold text-red-700 underline" href="/corrections">Corrections Policy</a> for more detail.</p>
       </section>
       <p>Questions, feedback or news tips? Email <a className="font-semibold text-red-700 underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     </PageShell>
