@@ -73,6 +73,16 @@ function completeArticleSentences(value: string): string[] {
     .filter((sentence) => hasCompleteSeoEnding(sentence));
 }
 
+function boundedMetaDescription(value: string, maxLength = 155): string {
+  const normalized = value.replace(/\s+/g, " ").trim();
+  if (normalized.length <= maxLength) return normalized;
+
+  const prefix = normalized.slice(0, maxLength - 1);
+  const wordBoundary = prefix.lastIndexOf(" ");
+  const end = wordBoundary >= Math.floor(maxLength * 0.6) ? wordBoundary : prefix.length;
+  return prefix.slice(0, end).trimEnd() + "…";
+}
+
 function articleSeoDescription(article: SeoArticle): string {
   const saved = plainArticleText(article.seo_description || "");
   const content = plainArticleText(article.content || "");
@@ -88,22 +98,29 @@ function articleSeoDescription(article: SeoArticle): string {
     }
   }
 
-  // Older summaries between 120 and 139 characters remain useful when no
-  // exact 140–155-character combination of complete article sentences exists.
+  // Keep a complete older summary when it is useful, even if it is a little
+  // shorter than the preferred range.
   if (saved.length >= 120 && saved.length < 140 && hasCompleteSeoEnding(saved)) return saved;
 
-  // Never expose the entire article body as a meta description. Prefer one
-  // complete source sentence when a short existing summary is not usable.
-  const firstCompleteSentence = sentences.find((sentence) => sentence.length >= 50 && sentence.length <= 300);
-  if (firstCompleteSentence) return firstCompleteSentence;
-  if (saved.length >= 50 && hasCompleteSeoEnding(saved)) return saved;
-  return "";
+  // Some older records have a single long opening sentence. Bound the
+  // fallback so a full paragraph can never become the page description.
+  const fallback = sentences.find((sentence) => sentence.length >= 50) || saved;
+  return fallback.length >= 50 ? boundedMetaDescription(fallback) : "";
 }
 
 function articleSeoTitle(title: string): string {
-  // Keep the complete source headline so distinct articles cannot collapse to
-  // identical page titles through fixed-position truncation.
-  return title.trim() + " | USA Daily News";
+  const headline = title.replace(/\s+/g, " ").trim();
+  const suffix = " | USA Daily News";
+  const availableHeadlineLength = 65 - suffix.length;
+  if (!headline) return "USA Daily News";
+  if (headline.length <= availableHeadlineLength) return headline + suffix;
+
+  let shortened = headline.slice(0, availableHeadlineLength - 1).trimEnd();
+  const wordBoundary = shortened.lastIndexOf(" ");
+  if (wordBoundary >= Math.floor(availableHeadlineLength * 0.6)) {
+    shortened = shortened.slice(0, wordBoundary).trimEnd();
+  }
+  return shortened + "…" + suffix;
 }
 
 function injectArticleSeo(documentHtml: string, article: SeoArticle, relatedArticles: Array<Pick<SeoArticle, "id" | "title" | "category">> = []): string {
@@ -150,7 +167,7 @@ function injectArticleSeo(documentHtml: string, article: SeoArticle, relatedArti
     '<link rel="canonical" href="' + htmlEscape(canonical) + '">',
     '<meta property="og:type" content="article">',
     '<meta property="og:site_name" content="USA Daily News">',
-    '<meta property="og:title" content="' + htmlEscape(article.title) + '">',
+    '<meta property="og:title" content="' + htmlEscape(pageTitle) + '">',
     '<meta property="og:description" content="' + htmlEscape(description) + '">',
     '<meta property="og:url" content="' + htmlEscape(canonical) + '">',
     image ? '<meta property="og:image" content="' + htmlEscape(image) + '">' : "",
@@ -158,7 +175,7 @@ function injectArticleSeo(documentHtml: string, article: SeoArticle, relatedArti
     '<meta property="og:locale" content="en_US">',
     '<meta property="article:section" content="' + htmlEscape(article.category) + '">',
     '<meta name="twitter:card" content="' + (image ? "summary_large_image" : "summary") + '">',
-    '<meta name="twitter:title" content="' + htmlEscape(article.title) + '">',
+    '<meta name="twitter:title" content="' + htmlEscape(pageTitle) + '">',
     '<meta name="twitter:description" content="' + htmlEscape(description) + '">',
     image ? '<meta name="twitter:image" content="' + htmlEscape(image) + '">' : "",
     image ? '<meta name="twitter:image:alt" content="' + htmlEscape(article.title) + '">' : "",
@@ -238,13 +255,17 @@ interface StaticSeoPage {
 }
 const STATIC_SEO_PAGES: Record<string, StaticSeoPage> = {
   "/about": {
-    title: "About USA Daily News",
-    description: "Learn about USA Daily News, our coverage, how we use sources and automated tools, and how to contact us.",
+    title: "About USA Daily News | Coverage & Editorial Standards",
+    description: "Learn about USA Daily News, our US and world coverage, how we use sources and AI-assisted tools, and how readers can contact us or request corrections.",
     heading: "About USA Daily News",
     paragraphs: [
       "USA Daily News is a digital publication covering news and developing stories across the United States and around the world, including politics, business, technology, culture, weather and sports.",
+      "Our coverage includes US politics and government, business and the economy, technology and science, culture, weather and sports. We also cover international developments when available reporting shows a meaningful connection to the United States or US readers.",
       "USA Daily News publishes original articles written specifically for our readers. We develop each article in our own language and structure using available source material, which may include official statements, public records, primary documents and reporting by other publishers. Digital tools, including AI-assisted tools, may support research and drafting.",
-      "Our articles are original in their wording, organization and presentation. Some stories rely on information first reported by other publishers or institutions; when that happens, we aim to credit and link to the source. Original writing does not mean we personally witnessed every event or independently originated every fact."
+      "Our articles are original in their wording, organization and presentation. Some stories rely on information first reported by other publishers or institutions; when that happens, we aim to credit and link to the source. Original writing does not mean we personally witnessed every event or independently originated every fact.",
+      "When a story is based mainly on one publisher's report, our editorial approach is to identify that publisher and link to its reporting. A headline, social media post or search trend alone is not enough evidence to establish a news event.",
+      "We aim to explain what is supported by available sources and distinguish confirmed details from information that remains unclear. Coverage of developing events may change when new statements, documents or reliable reporting become available.",
+      "Readers can flag possible errors, missing context or broken source links. We review correction messages against the information available and may correct or clarify an article when a material error is confirmed. See our Corrections Policy for the process."
     ]
   },
   "/editorial-policy": {
@@ -294,36 +315,36 @@ const STATIC_SEO_PAGES: Record<string, StaticSeoPage> = {
     ]
   },
   "/politics": {
-    title: "US Politics News | USA Daily News",
-    description: "US politics news, government coverage, policy developments and election updates from USA Daily News.",
+    title: "US Politics & Government Coverage | USA Daily News",
+    description: "Follow US politics, Congress, the White House, government decisions, public policy and elections with clear summaries and links to source reporting.",
     heading: "US Politics News",
     category: "Politics",
     paragraphs: ["Follow US politics, government decisions, public policy and election developments with news summaries and links to source reporting."]
   },
   "/tech": {
-    title: "Technology News | USA Daily News",
-    description: "Technology news, AI developments, innovation and digital industry coverage from USA Daily News.",
+    title: "US Technology & AI Innovation News | USA Daily News",
+    description: "Explore US technology news, AI, major platforms, cybersecurity, digital policy and innovation, with source-linked reporting and useful context for readers.",
     heading: "Technology News",
     category: "Tech",
     paragraphs: ["Explore technology coverage including artificial intelligence, innovation, digital platforms and developments across the technology industry."]
   },
   "/economy": {
-    title: "Business & Economy News | USA Daily News",
-    description: "Business and economy news, markets, jobs, finance and economic policy coverage from USA Daily News.",
+    title: "US Business, Markets & Economy News | USA Daily News",
+    description: "Follow US business and economic news, markets, companies, jobs, inflation, banking and policy, with source links and practical context for readers.",
     heading: "Business & Economy News",
     category: "Economy",
     paragraphs: ["Follow business and economic developments, markets, employment, finance and policy with source-attributed news summaries."]
   },
   "/culture": {
-    title: "Culture & Entertainment News | USA Daily News",
-    description: "Culture news, entertainment, arts, society and lifestyle coverage from USA Daily News.",
+    title: "US Culture & Entertainment Coverage | USA Daily News",
+    description: "Read US culture and entertainment news covering film, television, music, arts, media and wider cultural developments, with source links and clear context.",
     heading: "Culture News",
     category: "Culture",
     paragraphs: ["Read coverage of entertainment, arts, media, society and cultural developments in the United States and around the world."]
   },
   "/football": {
     title: "Live Sports Scores: Soccer, NBA & NFL | USA Daily News",
-    description: "Follow live soccer, NBA basketball and NFL scores, fixtures and results, plus match reports and the latest sports news.",
+    description: "Follow live soccer, NBA basketball and NFL scores, fixtures and results, plus match reports, team statistics and updates from ESPN's sports data feeds.",
     heading: "Live Sports Scores: Soccer, NBA & NFL",
     category: "Sports",
     keywords: [
