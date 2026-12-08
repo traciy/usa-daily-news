@@ -2002,6 +2002,7 @@ export default {
     // single-page-app asset mode otherwise serves the homepage for arbitrary paths
     // (including legacy .php probes), creating crawlable soft-404 duplicate pages.
     const clientSideRoutes = new Set([
+      // Keep this list aligned with the client routes in src/App.tsx.
       "/politics",
       "/tech",
       "/economy",
