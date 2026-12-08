@@ -338,7 +338,7 @@ export function FootballPage({ onBack }: FootballPageProps) {
 
   // SEO — stable metadata, does not change per refresh.
   const seoTitle = 'Live Sports Scores: Soccer, NBA & NFL | USA Daily News';
-  const seoDescription = 'Follow live football, NBA basketball and NFL scores, upcoming fixtures and recent results, with automatic scoreboard updates.';
+  const seoDescription = "Follow live soccer, NBA basketball and NFL scores, fixtures and results, plus match reports, team statistics and updates from ESPN's sports data feeds.";
   const canonicalUrl = `${SITE_CONFIG.url}/football`;
 
   const jsonLd = useMemo(() => ([
