@@ -110,17 +110,11 @@ function articleSeoDescription(article: SeoArticle): string {
 
 function articleSeoTitle(title: string): string {
   const headline = title.replace(/\s+/g, " ").trim();
-  const suffix = " | USA Daily News";
-  const availableHeadlineLength = 60 - suffix.length;
   if (!headline) return "USA Daily News";
-  if (headline.length <= availableHeadlineLength) return headline + suffix;
-
-  let shortened = headline.slice(0, availableHeadlineLength - 1).trimEnd();
-  const wordBoundary = shortened.lastIndexOf(" ");
-  if (wordBoundary >= Math.floor(availableHeadlineLength * 0.6)) {
-    shortened = shortened.slice(0, wordBoundary).trimEnd();
-  }
-  return shortened + "…" + suffix;
+  const suffix = " | USA Daily News";
+  // Keep the full article headline in server-rendered metadata. Search engines
+  // control their own snippet truncation; source HTML must not omit key words.
+  return headline.endsWith(suffix) ? headline : headline + suffix;
 }
 
 function injectArticleSeo(documentHtml: string, article: SeoArticle, relatedArticles: Array<Pick<SeoArticle, "id" | "title" | "category">> = []): string {
