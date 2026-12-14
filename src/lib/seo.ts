@@ -46,17 +46,12 @@ export function createSeoDescription(content?: string | null, fallbackTitle?: st
 }
 export function createSeoTitle(headline: string): string {
   const cleanHeadline = String(headline || "").replace(/\s+/g, " ").trim();
-  const suffix = " | USA Daily News";
-  const availableHeadlineLength = 60 - suffix.length;
   if (!cleanHeadline) return "USA Daily News";
-  if (cleanHeadline.length <= availableHeadlineLength) return cleanHeadline + suffix;
-
-  let shortened = cleanHeadline.slice(0, availableHeadlineLength - 1).trimEnd();
-  const wordBoundary = shortened.lastIndexOf(" ");
-  if (wordBoundary >= Math.floor(availableHeadlineLength * 0.6)) {
-    shortened = shortened.slice(0, wordBoundary).trimEnd();
-  }
-  return shortened + "…" + suffix;
+  const suffix = " | USA Daily News";
+  // Preserve the complete editorial headline in the title element. Search
+  // engines choose their own display truncation; truncating here can remove
+  // distinguishing words and create misleading duplicate titles.
+  return cleanHeadline.endsWith(suffix) ? cleanHeadline : cleanHeadline + suffix;
 }
 
 function clamp(value: string, max: number): string {
